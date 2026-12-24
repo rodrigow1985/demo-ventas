@@ -53,7 +53,7 @@ jobs:
       name: test
       url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/test/
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: paquete-${{ needs.construir.outputs.version }}
           path: dist
@@ -92,7 +92,7 @@ jobs:
       name: produccion
       url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: paquete-${{ needs.construir.outputs.version }}
           path: dist
