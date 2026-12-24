@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "additionalDirectories": ["../demo-cerebro"],
+    "deny": [
+      "Bash(git push origin main:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr review --approve:*)",
+      "Read(./.env.local)"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

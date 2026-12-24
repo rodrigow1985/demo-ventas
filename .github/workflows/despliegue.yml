@@ -1,0 +1,120 @@
+# Despliegue al integrar en main (PRO-004, Sección 7.2, y PRO-005).
+# El paquete se construye una sola vez y el mismo paquete pasa por test y producción.
+# Test:       https://<usuario>.github.io/demo-ventas/test/
+# Producción: https://<usuario>.github.io/demo-ventas/
+name: Despliegue
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: despliegue
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    name: Construir el paquete
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Repetir las pruebas sobre lo integrado
+        run: npm run test:cobertura
+      - name: Calcular la versión
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")+${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Construir
+        run: npm run build
+        env:
+          VITE_VERSION: ${{ steps.version.outputs.version }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquete-${{ steps.version.outputs.version }}
+          path: dist
+
+  test:
+    name: Desplegar en test
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    environment:
+      name: test
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/test/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquete-${{ needs.construir.outputs.version }}
+          path: dist
+      - name: Publicar en test
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          destination_dir: test
+          keep_files: true
+          commit_message: "despliegue a test ${{ needs.construir.outputs.version }}"
+      - name: Pruebas de humo en test
+        env:
+          URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/test/
+          VERSION: ${{ needs.construir.outputs.version }}
+        run: |
+          for intento in $(seq 1 24); do
+            if curl -fsS "${URL}?v=${GITHUB_RUN_ID}-${intento}" | grep -qF "content=\"${VERSION}\""; then
+              echo "Test responde con la versión ${VERSION}"
+              exit 0
+            fi
+            echo "Esperando la publicación (${intento}/24)..."
+            sleep 10
+          done
+          echo "Test no muestra la versión ${VERSION}"
+          exit 1
+
+  produccion:
+    name: Desplegar en producción
+    needs: [construir, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # El ambiente "produccion" tiene un aprobador obligatorio: es la Firma 5.
+    environment:
+      name: produccion
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquete-${{ needs.construir.outputs.version }}
+          path: dist
+      - name: Publicar en producción
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          keep_files: true
+          commit_message: "despliegue a producción ${{ needs.construir.outputs.version }}"
+      - name: Pruebas de humo en producción
+        env:
+          URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          VERSION: ${{ needs.construir.outputs.version }}
+        run: |
+          for intento in $(seq 1 24); do
+            if curl -fsS "${URL}?v=${GITHUB_RUN_ID}-${intento}" | grep -qF "content=\"${VERSION}\""; then
+              echo "Producción responde con la versión ${VERSION}"
+              exit 0
+            fi
+            echo "Esperando la publicación (${intento}/24)..."
+            sleep 10
+          done
+          echo "Producción no muestra la versión ${VERSION}"
+          exit 1

@@ -1,0 +1,26 @@
+{
+  "name": "demo-ventas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Módulo Ventas de la plataforma de demostración. Empresa y datos ficticios.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:cobertura": "vitest run --coverage",
+    "verificar": "npm run lint && npm run typecheck && npm run test:cobertura && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
