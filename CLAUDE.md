@@ -49,7 +49,7 @@ tests/          <- pruebas automatizadas, una por archivo de src
 
 ## Jira
 
-Proyecto `FAB` en el Jira de la demo, conectado por el servidor MCP `atlassian` (`.mcp.json`). Estados de una funcionalidad: Solicitada, En análisis, Análisis en aprobación, Lista para desarrollar, En desarrollo, En test, Lista para producción, En producción.
+Proyecto `FAB` en el Jira de la demo, conectado por el servidor MCP `atlassian` (`.mcp.json`). Es el único acceso a Jira permitido: si en la sesión aparece otro conector de Atlassian, no se usa. Está bloqueado en `.claude/settings.json`. Estados de una funcionalidad: Solicitada, En análisis, Análisis en aprobación, Lista para desarrollar, En desarrollo, En test, Lista para producción, En producción.
 
 ## Firmas: lo que la IA no hace
 
