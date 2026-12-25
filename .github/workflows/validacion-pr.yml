@@ -18,8 +18,8 @@ jobs:
     name: Estilo, tipos, pruebas y construcción
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -37,7 +37,7 @@ jobs:
     name: Formato de commits
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: wagoid/commitlint-github-action@v6
@@ -48,7 +48,7 @@ jobs:
     env:
       GITLEAKS_VERSION: 8.21.2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Instalar Gitleaks
@@ -61,8 +61,8 @@ jobs:
     name: Revisión de dependencias
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
 
@@ -80,13 +80,13 @@ jobs:
       - name: Aviso si falta el token de Claude
         if: env.TIENE_TOKEN != 'true'
         run: echo "::notice::La revisión de Claude se omite porque falta el secreto CLAUDE_CODE_OAUTH_TOKEN"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.TIENE_TOKEN == 'true'
         with:
           fetch-depth: 1
       - name: Traer el cerebro para comparar contra los estándares
         if: env.TIENE_TOKEN == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/demo-cerebro
           path: cerebro
