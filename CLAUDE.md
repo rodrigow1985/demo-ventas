@@ -49,13 +49,31 @@ tests/          <- pruebas automatizadas, una por archivo de src
 
 ## Jira
 
-Proyecto `FAB` en el Jira de la demo, conectado por el servidor MCP `atlassian` (`.mcp.json`). Es el único acceso a Jira permitido: si en la sesión aparece otro conector de Atlassian, no se usa. Está bloqueado en `.claude/settings.json`. Estados de una funcionalidad: Solicitada, En análisis, Análisis en aprobación, Lista para desarrollar, En desarrollo, En test, Lista para producción, En producción.
+Proyecto `FAB` en el Jira de la demo, conectado por el servidor MCP `atlassian` (`.mcp.json`). Es el único acceso a Jira permitido: si en la sesión aparece otro conector de Atlassian, no se usa. Está bloqueado en `.claude/settings.json`.
+
+| Tarjeta | Tipo | Estados |
+|---|---|---|
+| Módulo | Épica (`FAB-4` Módulo Ventas) | No se mueve |
+| Pedido | Funcionalidad, con la épica como principal | Solicitada, En análisis, Análisis en aprobación, Lista para desarrollar, En desarrollo, En test, Lista para producción, En producción |
+| Trabajo técnico | Tarea, con una etiqueta de área y el vínculo "Relates" con su funcionalidad | Lista para desarrollar, En desarrollo, En test, En producción. Sigue al código |
+
+Quién mueve cada tarjeta:
+
+| A | Funcionalidad | Tarea |
+|---|---|---|
+| En análisis | Persona (Firma 1) | |
+| Análisis en aprobación | `analista-funcional` | |
+| Lista para desarrollar | Persona (Firma 2) | `planificador`, al crearla |
+| En desarrollo | `desarrollador`, al empezar | `desarrollador`, al empezar |
+| En test | Persona, después de integrar el pull request (Firma 3) | La misma persona |
+| Lista para producción | Persona (Firma 4) | |
+| En producción | `cierre-entrega` | `cierre-entrega` |
 
 ## Firmas: lo que la IA no hace
 
 Las firmas las da una persona. Ningún agente:
 
-- mueve una tarjeta a "En análisis" (Firma 1), "Lista para desarrollar" (Firma 2) ni "Lista para producción" (Firma 4);
+- mueve una funcionalidad a "En análisis" (Firma 1), "Lista para desarrollar" (Firma 2) ni "Lista para producción" (Firma 4). Mover una tarea a "Lista para desarrollar" al crearla no es una firma;
 - aprueba ni integra un pull request (Firma 3);
 - aprueba el despliegue a producción (Firma 5).
 
