@@ -73,6 +73,70 @@ td {
   font-variant-numeric: tabular-nums;
 }
 
+.agregar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+}
+
+.agregar label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #9aa5b1;
+  border-radius: 4px;
+}
+
+.cantidad {
+  width: 6rem;
+  box-sizing: border-box;
+}
+
+[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+button {
+  background: #0b4f6c;
+  border-color: #0b4f6c;
+  color: #fff;
+  cursor: pointer;
+}
+
+.secundario {
+  background: #fff;
+  color: #0b4f6c;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1.5rem;
+  max-width: 24rem;
+  margin: 1rem 0 0 auto;
+}
+
+.resumen dd {
+  margin: 0;
+}
+
+.total {
+  font-weight: 700;
+}
+
 .pie {
   text-align: center;
   padding: 1rem;
