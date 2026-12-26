@@ -79,3 +79,42 @@ td {
   font-size: 0.85rem;
   color: #616e7c;
 }
+
+.cantidad {
+  width: 6rem;
+  padding: 0.4rem;
+  font: inherit;
+  text-align: right;
+  border: 1px solid #9aa5b1;
+  border-radius: 4px;
+}
+
+.cantidad[aria-invalid='true'] {
+  border-color: #ba2525;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: #ba2525;
+}
+
+.error:empty {
+  display: none;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.resumen dd {
+  margin: 0;
+}
+
+.resumen dt:last-of-type,
+.resumen dd:last-of-type {
+  font-weight: 700;
+}
