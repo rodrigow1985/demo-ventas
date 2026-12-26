@@ -23,7 +23,7 @@ export function esCantidadValida(cantidad: number): boolean {
 
 /** RN-02, RN-03 y RN-07: descuento por cantidad, redondeado al centavo más cercano. */
 function calcularDescuento(unidades: number, subtotalCentavos: number): number {
-  if (unidades > UNIDADES_PARA_DESCUENTO) {
+  if (unidades >= UNIDADES_PARA_DESCUENTO) {
     // Math.round lleva el medio centavo exacto hacia arriba.
     return Math.round((subtotalCentavos * PORCENTAJE_DESCUENTO) / 100);
   }
