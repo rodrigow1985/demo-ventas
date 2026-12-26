@@ -55,7 +55,7 @@ export function calcularTotalPedido(lineas: readonly LineaPedido[]): ResultadoPe
     0,
   );
   const descuentoCentavos =
-    unidades > UNIDADES_PARA_DESCUENTO ? calcularDescuento(subtotalCentavos) : 0;
+    unidades >= UNIDADES_PARA_DESCUENTO ? calcularDescuento(subtotalCentavos) : 0;
 
   return {
     valido: true,
