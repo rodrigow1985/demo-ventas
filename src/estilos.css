@@ -73,33 +73,6 @@ td {
   font-variant-numeric: tabular-nums;
 }
 
-.cantidad {
-  width: 6rem;
-  padding: 0.4rem;
-  font: inherit;
-  border: 1px solid #9aa5b1;
-  border-radius: 4px;
-}
-
-.cantidad[aria-invalid='true'] {
-  border-color: #b42318;
-}
-
-.error {
-  margin: 0.25rem 0 0;
-  font-size: 0.85rem;
-  color: #b42318;
-}
-
-.importes {
-  margin-top: 1.5rem;
-}
-
-.total {
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
 .pie {
   text-align: center;
   padding: 1rem;
