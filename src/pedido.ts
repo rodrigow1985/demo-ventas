@@ -103,7 +103,7 @@ export function calcularTotalPedido(lineas: readonly LineaPedido[]): TotalesPedi
   const unidades = lineas.reduce((suma, linea) => suma + linea.cantidad, 0);
   // Math.round lleva el medio centavo exacto hacia arriba (RN-07).
   const descuentoCentavos =
-    unidades > UNIDADES_DESCUENTO ? Math.round((subtotalCentavos * PORCENTAJE_DESCUENTO) / 100) : 0;
+    unidades >= UNIDADES_DESCUENTO ? Math.round((subtotalCentavos * PORCENTAJE_DESCUENTO) / 100) : 0;
 
   return { subtotalCentavos, descuentoCentavos, totalCentavos: subtotalCentavos - descuentoCentavos };
 }
